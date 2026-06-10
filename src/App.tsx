@@ -5,9 +5,13 @@ import {
   BrainCircuit,
   CandlestickChart,
   ChartNoAxesCombined,
+  ClipboardList,
   Database,
+  ExternalLink,
+  FileText,
   LineChart,
   Network,
+  Presentation,
   ShieldCheck,
   Sparkles,
 } from 'lucide-react';
@@ -45,6 +49,30 @@ const studyRows = [
   ['Chun et al. (2025)', 'U.S. equities', 'ML', 'High-dimensional ML improved volatility-timing portfolio performance.'],
   ['Olsen et al. (2025)', 'Currency options', 'Mixed', 'LSTM led short-term; AR-GARCH performed better over longer horizons.'],
   ['Misra et al. (2025)', 'S&P 500', 'ML', 'LSTM produced the strongest out-of-sample results with R2 = 0.962 and MAPE = 0.066.'],
+];
+
+const researchArtifacts = [
+  {
+    title: 'Annotated Source List / Annotated Bibliography',
+    description: 'The source list that organized the academic background, annotations, and evidence base for the final volatility forecasting paper.',
+    file: '/research/annotated-source-list.pdf',
+    type: 'pdf',
+    icon: FileText,
+  },
+  {
+    title: 'Proposal / Research Presentation',
+    description: 'The presentation that framed the hypothesis, research direction, and early plan for comparing machine learning and traditional volatility models.',
+    file: '/research/research-proposal-presentation.pptx',
+    type: 'presentation',
+    icon: Presentation,
+  },
+  {
+    title: 'Interviews and Data Collection',
+    description: 'The data-analysis artifact documenting collected evidence, observations, and research process materials for the project.',
+    file: '/research/interviews-data-collection.pdf',
+    type: 'pdf',
+    icon: ClipboardList,
+  },
 ];
 
 function App() {
@@ -258,6 +286,90 @@ function App() {
                 researchers, and sometimes competitive over longer horizons.
               </p>
             </article>
+          </div>
+
+          <div className="mx-auto mt-10 max-w-7xl">
+            <div className="mb-6 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+              <div>
+                <p className="text-sm font-semibold uppercase tracking-[0.2em] text-[#6F6F6F]">
+                  Research process
+                </p>
+                <h3 className="mt-3 font-display text-4xl leading-none tracking-tight text-black sm:text-5xl">
+                  Supporting artifacts
+                </h3>
+              </div>
+              <p className="max-w-xl text-sm leading-6 text-[#606060]">
+                These pieces show the source work, proposal stage, and data collection process behind the
+                final research paper.
+              </p>
+            </div>
+
+            <div className="grid gap-6">
+              {researchArtifacts.map((artifact) => {
+                const ArtifactIcon = artifact.icon;
+
+                return (
+                  <article
+                    key={artifact.title}
+                    className="overflow-hidden rounded-lg border border-black/10 bg-[#F7FAF9]"
+                  >
+                    <div className="flex flex-col gap-5 p-6 sm:flex-row sm:items-start sm:justify-between sm:p-7">
+                      <div className="flex gap-4">
+                        <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-lg bg-black text-white">
+                          <ArtifactIcon size={22} strokeWidth={1.8} />
+                        </div>
+                        <div>
+                          <h4 className="text-xl font-semibold text-black">{artifact.title}</h4>
+                          <p className="mt-2 max-w-3xl text-sm leading-6 text-[#606060]">
+                            {artifact.description}
+                          </p>
+                        </div>
+                      </div>
+                      <div className="flex shrink-0 flex-wrap gap-2">
+                        <a
+                          href={artifact.file}
+                          target="_blank"
+                          rel="noreferrer"
+                          className="inline-flex items-center gap-2 rounded-full border border-black/15 bg-white px-4 py-2.5 text-sm font-semibold text-black transition-transform hover:scale-[1.03]"
+                        >
+                          <ExternalLink size={15} />
+                          Open
+                        </a>
+                        <a
+                          href={artifact.file}
+                          download
+                          className="inline-flex items-center gap-2 rounded-full bg-black px-4 py-2.5 text-sm font-semibold text-white transition-transform hover:scale-[1.03]"
+                        >
+                          <ArrowDownToLine size={15} />
+                          Download
+                        </a>
+                      </div>
+                    </div>
+
+                    {artifact.type === 'pdf' ? (
+                      <iframe
+                        src={`${artifact.file}#toolbar=0&navpanes=0`}
+                        title={artifact.title}
+                        className="h-[520px] w-full border-0 bg-white"
+                      />
+                    ) : (
+                      <div className="border-t border-black/10 bg-white p-6">
+                        <div className="flex min-h-64 flex-col items-center justify-center rounded-lg border border-dashed border-black/20 bg-[#F4F7F6] p-8 text-center">
+                          <Presentation size={42} strokeWidth={1.5} />
+                          <p className="mt-5 font-display text-3xl leading-none text-black">
+                            Research proposal slide deck
+                          </p>
+                          <p className="mt-3 max-w-lg text-sm leading-6 text-[#606060]">
+                            PowerPoint artifact embedded as a site resource. Use Open to view it in the
+                            browser or Download to keep the original `.pptx` file.
+                          </p>
+                        </div>
+                      </div>
+                    )}
+                  </article>
+                );
+              })}
+            </div>
           </div>
         </section>
 
